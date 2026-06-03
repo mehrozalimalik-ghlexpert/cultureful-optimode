@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultureful OptiMode — Culture Operating System for Founder-Led Companies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+    background-color: #0D0F12;
+    color: #FFFFFF;
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+ul { list-style: none; }
+
+/* ============================================================
+   TYPOGRAPHY SYSTEM
+============================================================ */
+.display, h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+}
+h1 { font-weight: 800; }
+h2 { font-weight: 700; }
+h3 { font-weight: 700; }
+h4 { font-weight: 600; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #F5821F;
+}
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+.section { padding: 100px 0; }
+.section-sm { padding: 64px 0; }
+
+/* ============================================================
+   COLORS
+============================================================ */
+.bg-base    { background-color: #0D0F12; }
+.bg-surface { background-color: #141720; }
+.text-white  { color: #FFFFFF; }
+.text-muted  { color: #A0A8B8; }
+.text-orange { color: #F5821F; }
+.text-teal   { color: #00C9B1; }
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 7px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    line-height: 1;
+}
+.btn-primary {
+    background-color: #F5821F;
+    color: #FFFFFF;
+    border-color: #F5821F;
+}
+.btn-primary:hover { background-color: #E06D0A; border-color: #E06D0A; }
+
+.btn-ghost {
+    background: transparent;
+    color: #F5821F;
+    border-color: #F5821F;
+}
+.btn-ghost:hover { background-color: #F5821F; color: #FFFFFF; }
+
+.btn-text {
+    background: transparent;
+    color: #A0A8B8;
+    border-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
+}
+.btn-text:hover { color: #FFFFFF; }
+
+.btn-lg { font-size: 17px; padding: 17px 36px; border-radius: 8px; }
+.btn-xl { font-size: 18px; padding: 20px 52px; border-radius: 8px; }
+
+/* ============================================================
+   CARDS
+============================================================ */
+.card {
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 14px;
+    padding: 32px;
+}
+
+/* ============================================================
+   ANNOUNCEMENT BAR
+============================================================ */
+.announcement-bar {
+    background-color: #F5821F;
+    text-align: center;
+    padding: 11px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: 0.01em;
+}
+.announcement-bar a {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(13,15,18,0.96);
+    border-bottom: 1px solid #1E2330;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 32px;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.nav-logo-mark {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #F5821F 0%, #C2610B 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+.nav-wordmark {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+.nav-wordmark span { color: #F5821F; }
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+.nav-menu a {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #A0A8B8;
+    transition: color 0.2s;
+}
+.nav-menu a:hover { color: #FFFFFF; }
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.nav-login {
+    font-size: 13px;
+    color: #A0A8B8;
+    font-weight: 500;
+    margin-right: 4px;
+}
+.nav-login:hover { color: #FFFFFF; }
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #0D0F12;
+    padding: 80px 0 60px;
+}
+
+/* Dot grid texture */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(30,35,48,0.8) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Orange glow behind visual */
+.hero::after {
+    content: '';
+    position: absolute;
+    right: 10%;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(245,130,31,0.07) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 58% 42%;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* Left */
+.hero-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+.hero-eyebrow-dash {
+    width: 28px;
+    height: 2px;
+    background-color: #F5821F;
+    flex-shrink: 0;
+}
+
+.hero-h1 {
+    font-size: 68px;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin-bottom: 28px;
+}
+.hero-h1 .accent { color: #F5821F; }
+.hero-h1 .line2 {
+    display: block;
+    font-size: 58px;
+    color: #FFFFFF;
+    margin-top: 4px;
+}
+
+.hero-sub {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #A0A8B8;
+    max-width: 520px;
+    margin-bottom: 44px;
+}
+
+.hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+.hero-trust-item {
+    font-size: 12.5px;
+    color: #A0A8B8;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.hero-trust-item::after {
+    content: '·';
+    margin-left: 10px;
+    color: #1E2330;
+}
+.hero-trust-item:last-child::after { display: none; }
+
+/* Right */
+.hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px 40px 0;
+}
+
+.hero-photo-card {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 3/4;
+    background: linear-gradient(150deg, #1a2035 0%, #0f1322 100%);
+    border-radius: 20px;
+    border: 1px solid #1E2330;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+/* Faint person silhouette */
+.hero-silhouette {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.12;
+}
+.hero-silhouette svg { width: 65%; height: auto; }
+
+/* Bottom overlay in photo card */
+.hero-photo-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(13,15,18,0.95) 0%, transparent 70%);
+    padding: 32px 28px 28px;
+}
+.hero-photo-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+}
+.hero-photo-title {
+    font-size: 13px;
+    color: #A0A8B8;
+}
+
+/* Floating live widget */
+.widget-live {
+    position: absolute;
+    top: 28px;
+    right: -18px;
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 14px;
+    padding: 18px 22px;
+    min-width: 210px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,130,31,0.08);
+}
+.widget-live-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #00C9B1;
+    flex-shrink: 0;
+    animation: livepulse 2.2s ease-in-out infinite;
+}
+@keyframes livepulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+}
+.widget-live-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #00C9B1;
+}
+.widget-metric-title {
+    font-size: 12px;
+    color: #A0A8B8;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.widget-metric-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: #F5821F;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+.widget-metric-delta {
+    font-size: 11px;
+    color: #00C9B1;
+    font-weight: 600;
+}
+.widget-mini-bar {
+    display: flex;
+    gap: 3px;
+    margin-top: 12px;
+}
+.mini-bar-seg {
+    height: 4px;
+    border-radius: 2px;
+    flex: 1;
+    background-color: #1E2330;
+}
+.mini-bar-seg.active { background-color: #F5821F; }
+
+/* Floating badge */
+.hero-badge {
+    position: absolute;
+    bottom: 28px;
+    left: -22px;
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 100px;
+    padding: 10px 18px 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.badge-avatars {
+    display: flex;
+}
+.badge-av {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #141720;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+.badge-av:nth-child(1) { background-color: #753B97; margin-right: -8px; z-index: 3; }
+.badge-av:nth-child(2) { background-color: #107EB3; margin-right: -8px; z-index: 2; }
+.badge-av:nth-child(3) { background-color: #F5821F; z-index: 1; }
+.badge-copy { font-size: 12px; font-weight: 600; color: #FFFFFF; }
+.badge-copy small { display: block; font-size: 11px; font-weight: 400; color: #A0A8B8; }
+
+/* ============================================================
+   TRUST / LOGO BAR
+============================================================ */
+.trust-bar {
+    background-color: #141720;
+    border-top: 1px solid #1E2330;
+    border-bottom: 1px solid #1E2330;
+    padding: 24px 48px;
+}
+.trust-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.trust-bar-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A0A8B8;
+    margin-bottom: 18px;
+}
+.trust-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+.trust-logo-item {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: rgba(160,168,184,0.55);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: default;
+}
+.trust-logo-item:hover { color: rgba(160,168,184,0.9); }
+
+/* ============================================================
+   STATS BAND
+============================================================ */
+.stats-band {
+    background-color: #0D0F12;
+    padding: 56px 48px;
+}
+.stats-band-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #1E2330;
+    border: 1px solid #1E2330;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.stat-cell {
+    background-color: #141720;
+    padding: 36px 28px;
+    text-align: center;
+}
+.stat-cell:hover { background-color: #1a1f2c; }
+.stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 52px;
+    font-weight: 700;
+    color: #F5821F;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+.stat-lbl {
+    font-size: 13px;
+    color: #A0A8B8;
+    font-weight: 500;
+}
+
+/* ============================================================
+   THE MIRROR SECTION
+============================================================ */
+.mirror {
+    background-color: #141720;
+    padding: 100px 48px;
+}
+.mirror-inner { max-width: 1200px; margin: 0 auto; }
+.mirror-top {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.mirror-headline {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.12;
+    max-width: 720px;
+    margin: 16px auto 14px;
+    font-style: italic;
+}
+.mirror-subline {
+    font-size: 17px;
+    color: #A0A8B8;
+    margin-bottom: 56px;
+}
+.mirror-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 52px;
+}
+.mirror-card {
+    background-color: #0D0F12;
+    border: 1px solid #1E2330;
+    border-radius: 14px;
+    padding: 32px;
+    transition: border-color 0.25s;
+}
+.mirror-card:hover { border-color: rgba(245,130,31,0.3); }
+.mirror-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: rgba(245,130,31,0.08);
+    border: 1px solid rgba(245,130,31,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.mirror-card h3 {
+    font-size: 17px;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+    line-height: 1.35;
+}
+.mirror-card p {
+    font-size: 14px;
+    color: #A0A8B8;
+    line-height: 1.65;
+}
+.mirror-cta {
+    text-align: center;
+    padding-top: 44px;
+    border-top: 1px solid #1E2330;
+}
+.mirror-cta-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+.mirror-cta-text span { color: #F5821F; }
+.mirror-cta-sub {
+    font-size: 15px;
+    color: #A0A8B8;
+    margin-bottom: 28px;
+}
+
+/* ============================================================
+   REFRAME SECTION
+============================================================ */
+.reframe {
+    background-color: #0D0F12;
+    padding: 100px 48px;
+}
+.reframe-inner { max-width: 1200px; margin: 0 auto; }
+.reframe-head {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.reframe-head h2 {
+    font-size: 50px;
+    line-height: 1.1;
+    margin: 14px auto 12px;
+    max-width: 700px;
+}
+.reframe-head .accent-line {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #F5821F;
+    margin-bottom: 20px;
+}
+.reframe-head p {
+    font-size: 17px;
+    color: #A0A8B8;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+.reframe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.reframe-col {
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 16px;
+    padding: 40px;
+}
+.reframe-col-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #1E2330;
+}
+.col-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.reframe-col.col-old .col-dot { background-color: #A0A8B8; opacity: 0.4; }
+.reframe-col.col-old .reframe-col-header { color: #A0A8B8; }
+.reframe-col.col-new .col-dot { background-color: #F5821F; }
+.reframe-col.col-new .reframe-col-header { color: #F5821F; }
+
+.reframe-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #1E2330;
+}
+.reframe-row:last-child { border-bottom: none; }
+.reframe-row-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.col-old .reframe-row-icon { background-color: rgba(160,168,184,0.08); }
+.col-new .reframe-row-icon { background-color: rgba(245,130,31,0.1); }
+.reframe-row-body strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+}
+.reframe-row-body span {
+    font-size: 13px;
+    color: #A0A8B8;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   DOCTRINE QUOTE
+============================================================ */
+.doctrine {
+    background-color: #0D0F12;
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+}
+.doctrine::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 320px;
+    font-weight: 800;
+    color: rgba(245,130,31,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+.doctrine-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+.doctrine-rule {
+    width: 48px;
+    height: 3px;
+    background-color: #F5821F;
+    margin: 0 auto 44px;
+    border-radius: 2px;
+}
+.doctrine-q {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    font-style: italic;
+    color: #FFFFFF;
+    line-height: 1.22;
+    margin-bottom: 32px;
+}
+.doctrine-attr {
+    font-size: 15px;
+    color: #A0A8B8;
+    font-weight: 500;
+}
+.doctrine-attr strong { color: #FFFFFF; font-weight: 600; }
+
+/* ============================================================
+   HIDDEN COST / CINEMATIC STATS
+============================================================ */
+.cost {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px;
+}
+.cost-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0D0F12 0%, #111520 50%, #0D0F12 100%);
+}
+.cost-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(30,35,48,0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,35,48,0.4) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+.cost-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+.cost-head {
+    text-align: center;
+    margin-bottom: 72px;
+}
+.cost-head h2 {
+    font-size: 50px;
+    line-height: 1.1;
+    margin: 14px 0 18px;
+}
+.cost-head p {
+    font-size: 16px;
+    color: #A0A8B8;
+    max-width: 540px;
+    margin: 0 auto;
+}
+.cost-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 920px;
+    margin: 0 auto 64px;
+}
+.cost-stat-card {
+    background-color: rgba(20,23,32,0.85);
+    border: 1px solid #1E2330;
+    border-radius: 16px;
+    padding: 44px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+}
+.cost-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #F5821F, transparent);
+}
+.cost-stat-card.teal-card::before {
+    background: linear-gradient(90deg, transparent, #00C9B1, transparent);
+}
+.cost-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 72px;
+    font-weight: 700;
+    color: #F5821F;
+    line-height: 1;
+    margin-bottom: 14px;
+    letter-spacing: -0.03em;
+}
+.cost-stat-card.teal-card .cost-big { color: #00C9B1; }
+.cost-stat-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+.cost-stat-sub {
+    font-size: 13px;
+    color: #A0A8B8;
+    line-height: 1.55;
+}
+.cost-footer {
+    text-align: center;
+    padding-top: 48px;
+    border-top: 1px solid #1E2330;
+}
+.cost-footer-quote {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    font-style: italic;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+.cost-footer a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #00C9B1;
+    border-bottom: 1px solid rgba(0,201,177,0.3);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+}
+.cost-footer a:hover { border-color: #00C9B1; }
+
+/* ============================================================
+   AUTHORITY SECTION
+============================================================ */
+.authority {
+    background-color: #141720;
+    padding: 100px 48px;
+}
+.authority-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+.auth-content h2 {
+    font-size: 46px;
+    line-height: 1.12;
+    margin: 14px 0 22px;
+}
+.auth-content p {
+    font-size: 17px;
+    color: #A0A8B8;
+    line-height: 1.72;
+    margin-bottom: 44px;
+}
+.auth-micro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.auth-micro {
+    background-color: #0D0F12;
+    border: 1px solid #1E2330;
+    border-radius: 12px;
+    padding: 22px 20px;
+}
+.auth-micro-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 34px;
+    font-weight: 700;
+    color: #F5821F;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+.auth-micro-lbl { font-size: 13px; color: #A0A8B8; font-weight: 500; }
+
+/* Photo column */
+.auth-visual { position: relative; }
+.auth-photo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(150deg, #1b2140 0%, #0f1422 100%);
+    border-radius: 20px;
+    border: 1px solid #1E2330;
+    overflow: hidden;
+    position: relative;
+}
+.auth-photo-bg-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 140px;
+    font-weight: 800;
+    color: rgba(245,130,31,0.05);
+    letter-spacing: -0.05em;
+    user-select: none;
+}
+.auth-photo-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(13,15,18,0.95) 0%, transparent 70%);
+    padding: 32px;
+}
+.auth-name-tag {
+    background: rgba(20,23,32,0.9);
+    border: 1px solid #1E2330;
+    border-radius: 10px;
+    padding: 16px 18px;
+    backdrop-filter: blur(8px);
+}
+.auth-name-tag h4 { font-size: 15px; color: #FFFFFF; margin-bottom: 3px; }
+.auth-name-tag p { font-size: 12px; color: #A0A8B8; margin: 0; }
+.auth-books {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+}
+.auth-book {
+    border-radius: 6px;
+    border: 1px solid #1E2330;
+    padding: 10px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #A0A8B8;
+    text-align: center;
+    line-height: 1.3;
+}
+.auth-book:nth-child(1) { background-color: #1a2035; }
+.auth-book:nth-child(2) { background-color: #1e1a32; }
+.auth-book:nth-child(3) { background-color: #1a2820; }
+
+/* ============================================================
+   PRODUCT INTRO
+============================================================ */
+.product-intro {
+    background-color: #0D0F12;
+    padding: 100px 48px;
+}
+.product-intro-inner { max-width: 1200px; margin: 0 auto; }
+.product-head {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 64px;
+}
+.product-head h2 {
+    font-size: 54px;
+    line-height: 1.08;
+    margin: 14px 0 24px;
+}
+.product-head h2 span { color: #F5821F; }
+.product-head p {
+    font-size: 18px;
+    color: #A0A8B8;
+    line-height: 1.7;
+}
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+.pillar {
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 14px;
+    padding: 36px;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+.pillar:hover { border-color: rgba(245,130,31,0.35); }
+.pillar-ico {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background-color: rgba(245,130,31,0.1);
+    border: 1px solid rgba(245,130,31,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 20px;
+}
+.pillar h3 { font-size: 20px; color: #FFFFFF; margin-bottom: 10px; }
+.pillar p { font-size: 14px; color: #A0A8B8; line-height: 1.65; }
+
+.process-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.process-step {
+    padding: 30px 28px;
+    border-right: 1px solid #1E2330;
+}
+.process-step:last-child { border-right: none; }
+.p-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #F5821F;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+.process-step h4 { font-size: 16px; color: #FFFFFF; margin-bottom: 7px; }
+.process-step p { font-size: 13px; color: #A0A8B8; line-height: 1.55; }
+
+/* ============================================================
+   MODULES SECTION
+============================================================ */
+.modules {
+    background-color: #141720;
+    padding: 100px 48px;
+}
+.modules-inner { max-width: 1200px; margin: 0 auto; }
+.modules-head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+.modules-head h2 { font-size: 50px; margin: 14px 0 16px; }
+.modules-head p { font-size: 16px; color: #A0A8B8; }
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+.mod-card {
+    background-color: #0D0F12;
+    border: 1px solid #1E2330;
+    border-radius: 14px;
+    padding: 30px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.mod-card:hover {
+    border-color: rgba(245,130,31,0.3);
+    transform: translateY(-2px);
+}
+.mod-card.featured {
+    border-color: rgba(245,130,31,0.4);
+    background-color: #141720;
+}
+.mod-card.featured::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background-color: #F5821F;
+}
+.mod-cat {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #F5821F;
+    margin-bottom: 12px;
+}
+.mod-card h3 { font-size: 19px; color: #FFFFFF; margin-bottom: 10px; line-height: 1.3; }
+.mod-card > p { font-size: 14px; color: #A0A8B8; line-height: 1.65; margin-bottom: 18px; }
+
+.mod-feats {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.mod-feats li {
+    font-size: 12.5px;
+    color: #A0A8B8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.4;
+}
+.mod-feats li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #F5821F;
+    flex-shrink: 0;
+}
+.mod-feats.teal li::before { background-color: #00C9B1; }
+
+/* ============================================================
+   TRANSFORMATION / BEFORE-AFTER
+============================================================ */
+.transform {
+    background-color: #0D0F12;
+    padding: 100px 48px;
+}
+.transform-inner { max-width: 1100px; margin: 0 auto; }
+.transform-head {
+    text-align: center;
+    margin-bottom: 72px;
+}
+.transform-head h2 { font-size: 50px; margin: 14px 0; }
+
+.transform-rows { display: flex; flex-direction: column; }
+.t-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 48px 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid #1E2330;
+}
+.t-row:last-child { border-bottom: none; }
+.t-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    color: rgba(245,130,31,0.13);
+    line-height: 1;
+    text-align: center;
+}
+.t-before {
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 10px;
+    padding: 18px 22px;
+}
+.t-before .lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #A0A8B8;
+    margin-bottom: 6px;
+}
+.t-before .txt { font-size: 14px; color: #A0A8B8; line-height: 1.55; }
+
+.t-arrow {
+    text-align: center;
+    color: #F5821F;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.t-after {
+    background-color: #141720;
+    border: 1px solid rgba(245,130,31,0.25);
+    border-radius: 10px;
+    padding: 18px 22px;
+}
+.t-after .lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #F5821F;
+    margin-bottom: 6px;
+}
+.t-after .txt { font-size: 14px; color: #FFFFFF; line-height: 1.55; margin-bottom: 10px; }
+.t-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.t-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background-color: rgba(245,130,31,0.1);
+    color: #F5821F;
+    border: 1px solid rgba(245,130,31,0.2);
+}
+
+/* ============================================================
+   HERO TESTIMONIAL
+============================================================ */
+.hero-testi {
+    background-color: #141720;
+    padding: 100px 48px;
+}
+.hero-testi-inner { max-width: 1200px; margin: 0 auto; }
+.hero-testi-head {
+    text-align: center;
+    margin-bottom: 52px;
+}
+.bridge-line {
+    font-size: 16px;
+    color: #A0A8B8;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.feature-testi {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 0;
+    background-color: #0D0F12;
+    border: 1px solid #1E2330;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 36px;
+}
+.feature-testi-photo {
+    background: linear-gradient(145deg, #1a2240 0%, #141720 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 300px;
+}
+.photo-init {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 88px;
+    font-weight: 800;
+    color: rgba(245,130,31,0.12);
+    user-select: none;
+}
+.feature-testi-body {
+    padding: 52px 52px 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.big-quote-mark {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 88px;
+    line-height: 0.7;
+    color: #F5821F;
+    margin-bottom: 16px;
+    display: block;
+}
+.feature-testi-body blockquote {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    font-style: italic;
+    color: #FFFFFF;
+    line-height: 1.38;
+    margin-bottom: 32px;
+}
+.testi-attr strong { display: block; font-size: 15px; font-weight: 600; color: #FFFFFF; margin-bottom: 2px; }
+.testi-attr span { font-size: 13px; color: #A0A8B8; }
+
+.testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.testi-card {
+    background-color: #0D0F12;
+    border: 1px solid #1E2330;
+    border-radius: 12px;
+    padding: 26px;
+    transition: border-color 0.2s;
+}
+.testi-card:hover { border-color: rgba(245,130,31,0.25); }
+.testi-card-q {
+    font-size: 14.5px;
+    color: #FFFFFF;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+.testi-card-attr { display: flex; align-items: center; gap: 10px; }
+.testi-av {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(245,130,31,0.12);
+    border: 1px solid rgba(245,130,31,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #F5821F;
+    flex-shrink: 0;
+}
+.testi-card-attr strong { display: block; font-size: 13px; font-weight: 600; color: #FFFFFF; }
+.testi-card-attr span { font-size: 12px; color: #A0A8B8; }
+
+/* ============================================================
+   PRICING
+============================================================ */
+.pricing {
+    background-color: #0D0F12;
+    padding: 100px 48px;
+}
+.pricing-inner { max-width: 1200px; margin: 0 auto; }
+.pricing-head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+.pricing-head h2 { font-size: 50px; margin: 14px 0 16px; }
+.pricing-head p { font-size: 17px; color: #A0A8B8; }
+
+.pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+.price-card {
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    border-radius: 16px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+}
+.price-card.hot {
+    border-color: rgba(245,130,31,0.6);
+    position: relative;
+}
+.price-card.hot::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background-color: #F5821F;
+    border-radius: 16px 16px 0 0;
+}
+.popular-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(245,130,31,0.1);
+    border: 1px solid rgba(245,130,31,0.3);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #F5821F;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+.tier-badge { font-size: 28px; margin-bottom: 12px; }
+.tier-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+.tier-sub { font-size: 13px; color: #A0A8B8; margin-bottom: 24px; }
+.price-divider { height: 1px; background-color: #1E2330; margin: 0 0 24px; }
+.price-feats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+.price-feats li {
+    font-size: 13.5px;
+    color: #A0A8B8;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+}
+.price-feats li::before {
+    content: '✓';
+    font-size: 12px;
+    font-weight: 700;
+    color: #F5821F;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.pricing-note {
+    text-align: center;
+    font-size: 14px;
+    color: #A0A8B8;
+}
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq {
+    background-color: #141720;
+    padding: 100px 48px;
+}
+.faq-inner { max-width: 800px; margin: 0 auto; }
+.faq-head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+.faq-head h2 { font-size: 46px; margin: 14px 0; }
+
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+.faq-item {
+    border: 1px solid #1E2330;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #0D0F12;
+}
+.faq-item summary {
+    list-style: none;
+    padding: 22px 26px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #FFFFFF;
+    user-select: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background-color: rgba(245,130,31,0.1);
+    border: 1px solid rgba(245,130,31,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F5821F;
+    font-size: 18px;
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+}
+.faq-item[open] .faq-toggle {
+    background-color: rgba(245,130,31,0.2);
+}
+.faq-ans {
+    padding: 4px 26px 22px;
+    font-size: 15px;
+    color: #A0A8B8;
+    line-height: 1.72;
+}
+
+/* ============================================================
+   CLOSING CTA
+============================================================ */
+.closing {
+    background-color: #0D0F12;
+    padding: 140px 48px;
+    position: relative;
+    overflow: hidden;
+}
+.closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(30,35,48,0.7) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+.closing::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(245,130,31,0.05) 0%, transparent 68%);
+    pointer-events: none;
+}
+.closing-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+.closing-inner h2 {
+    font-size: 54px;
+    line-height: 1.1;
+    margin: 14px 0 24px;
+}
+.closing-inner h2 span { color: #F5821F; }
+.closing-inner p {
+    font-size: 18px;
+    color: #A0A8B8;
+    line-height: 1.7;
+    margin-bottom: 52px;
+}
+.closing-btns {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+.trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #A0A8B8;
+}
+.trust-item::before {
+    content: '✓';
+    color: #F5821F;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer {
+    background-color: #0D0F12;
+    border-top: 1px solid #1E2330;
+    padding: 72px 48px 40px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+.footer-brand-tagline {
+    font-size: 14px;
+    color: #A0A8B8;
+    line-height: 1.65;
+    margin: 14px 0 24px;
+    max-width: 280px;
+}
+.footer-socials { display: flex; gap: 10px; }
+.soc-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: #141720;
+    border: 1px solid #1E2330;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #A0A8B8;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.soc-btn:hover { border-color: #F5821F; color: #F5821F; }
+
+.footer-col h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A0A8B8;
+    margin-bottom: 20px;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 11px; }
+.footer-col ul a {
+    font-size: 14px;
+    color: #A0A8B8;
+    transition: color 0.2s;
+}
+.footer-col ul a:hover { color: #FFFFFF; }
+
+.footer-bottom {
+    padding-top: 32px;
+    border-top: 1px solid #1E2330;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.footer-bottom p { font-size: 13px; color: #A0A8B8; }
+.footer-bottom-links { display: flex; gap: 24px; }
+.footer-bottom-links a { font-size: 13px; color: #A0A8B8; transition: color 0.2s; }
+.footer-bottom-links a:hover { color: #FFFFFF; }
+
+    </style>
+</head>
+<body>
+
+<!-- ===================== ANNOUNCEMENT BAR ===================== -->
+<div class="announcement-bar">
+    OptiMode — The Culture Fix® is now Cultureful™ &nbsp;·&nbsp; One platform. Real data. Daily reinforcement.
+    <a href="#">Read the story →</a>
+</div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-mark">C</div>
+            <div class="nav-wordmark">Cultureful <span>OptiMode</span></div>
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="#">Organizations</a></li>
+            <li><a href="#">Coaches</a></li>
+            <li><a href="#">Speaking</a></li>
+            <li><a href="#">Resources</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="#" class="nav-login">Login</a>
+            <a href="#" class="btn btn-ghost" style="padding:10px 18px;font-size:14px;">See It In Action</a>
+            <a href="#" class="btn btn-primary" style="padding:10px 20px;font-size:14px;">Book a Strategy Session</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+    <div class="hero-inner">
+
+        <!-- Left: Copy -->
+        <div class="hero-content">
+            <div class="hero-eyebrow-row">
+                <div class="hero-eyebrow-dash"></div>
+                <span class="eyebrow">The Platform That Makes Culture Measurable</span>
+            </div>
+
+            <h1 class="hero-h1">
+                Culture Is Already<br>
+                Driving <span class="accent">Performance.</span>
+                <span class="line2">Now Lead It<br>Intentionally.</span>
+            </h1>
+
+            <p class="hero-sub">
+                OptiMode is the culture operating system that helps founder-led organizations
+                measure alignment, reinforce values, recognize A-players, and operationalize
+                accountability every day.
+            </p>
+
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-primary btn-lg">Book a Culture Strategy Session</a>
+                <a href="#" class="btn btn-text btn-lg">See How It Works &nbsp;→</a>
+            </div>
+
+            <div class="hero-trust">
+                <span class="hero-trust-item">3-month free trial</span>
+                <span class="hero-trust-item">Built on The Culture Fix®</span>
+                <span class="hero-trust-item">23+ countries</span>
+                <span class="hero-trust-item" style="font-weight:600;color:#A0A8B8;">PWA — works on every device</span>
+            </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="hero-visual">
+
+            <!-- Main Photo Card -->
+            <div class="hero-photo-card">
+                <!-- Silhouette -->
+                <div class="hero-silhouette">
+                    <svg viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="100" cy="80" rx="50" ry="56" fill="rgba(245,130,31,1)"/>
+                        <path d="M15 310 Q25 195 100 182 Q175 195 185 310 Z" fill="rgba(245,130,31,1)"/>
+                    </svg>
+                </div>
+                <!-- Name overlay -->
+                <div class="hero-photo-overlay">
+                    <div class="hero-photo-name">Will Scott</div>
+                    <div class="hero-photo-title">Founder, Cultureful · Author, The Culture Fix®</div>
+                </div>
+            </div>
+
+            <!-- Live Widget (top-right) -->
+            <div class="widget-live">
+                <div class="widget-live-header">
+                    <div class="live-dot"></div>
+                    <div class="widget-live-label">Live Dashboard</div>
+                </div>
+                <div class="widget-metric-title">Recognition Rate</div>
+                <div class="widget-metric-val">83%</div>
+                <div class="widget-metric-delta">↑ 12% from last month</div>
+                <div class="widget-mini-bar">
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg active"></div>
+                    <div class="mini-bar-seg"></div>
+                    <div class="mini-bar-seg"></div>
+                    <div class="mini-bar-seg"></div>
+                </div>
+            </div>
+
+            <!-- Credibility Badge (bottom-left) -->
+            <div class="hero-badge">
+                <div class="badge-avatars">
+                    <div class="badge-av">JM</div>
+                    <div class="badge-av">SR</div>
+                    <div class="badge-av">TC</div>
+                </div>
+                <div class="badge-copy">
+                    5,000+ leaders trained
+                    <small>across 30+ countries</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TRUST BAR ===================== -->
+<div class="trust-bar">
+    <div class="trust-bar-inner">
+        <div class="trust-bar-label">Trusted by leaders at</div>
+        <div class="trust-logos">
+            <div class="trust-logo-item">EO</div>
+            <div class="trust-logo-item">Harley-Davidson</div>
+            <div class="trust-logo-item">Accenture</div>
+            <div class="trust-logo-item">BMW / MINI</div>
+            <div class="trust-logo-item">Kellanova</div>
+            <div class="trust-logo-item">Crowe</div>
+            <div class="trust-logo-item">Regeneron</div>
+            <div class="trust-logo-item">SHRM</div>
+            <div class="trust-logo-item">CultureCon</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== STATS BAND ===================== -->
+<div class="stats-band">
+    <div class="stats-band-inner">
+        <div class="stat-cell">
+            <div class="stat-num">9,985+</div>
+            <div class="stat-lbl">Employees Surveyed</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">167+</div>
+            <div class="stat-lbl">Diagnostics Delivered</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">23+</div>
+            <div class="stat-lbl">Countries</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">5,000+</div>
+            <div class="stat-lbl">Leaders Trained</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== THE MIRROR ===================== -->
+<section class="mirror">
+    <div class="mirror-inner">
+        <div class="mirror-top">
+            <span class="eyebrow">Sound Familiar?</span>
+        </div>
+        <h2 class="mirror-headline">"This is for you if your company has grown faster than your culture."</h2>
+        <p class="mirror-subline">You're not alone. These are the three signs founders describe to us every week.</p>
+
+        <div class="mirror-cards">
+            <div class="mirror-card">
+                <div class="mirror-icon">📊</div>
+                <h3>Invested in culture — can't prove it's working</h3>
+                <p>Workshops, surveys, and off-sites that created momentum for 30 days and then faded. No system to sustain what was built.</p>
+            </div>
+            <div class="mirror-card">
+                <div class="mirror-icon">👥</div>
+                <h3>A-players leaving before you understand why</h3>
+                <p>Exit interviews happen too late. The signals were there — you just couldn't see them clearly enough to act before they walked.</p>
+            </div>
+            <div class="mirror-card">
+                <div class="mirror-icon">⚡</div>
+                <h3>Managers leading inconsistently across departments</h3>
+                <p>What you built in year two doesn't scale to year seven. Silos form. Accountability varies by who the manager is.</p>
+            </div>
+        </div>
+
+        <div class="mirror-cta">
+            <div class="mirror-cta-text">
+                You don't have a culture problem.<br>
+                You have a <span>culture operationalization problem.</span>
+            </div>
+            <p class="mirror-cta-sub">That's the exact gap OptiMode was built to close.</p>
+            <a href="#product" class="btn btn-ghost btn-lg">See How OptiMode Solves This →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== REFRAME ===================== -->
+<section class="reframe">
+    <div class="reframe-inner">
+        <div class="reframe-head">
+            <span class="eyebrow">The Real Diagnosis</span>
+            <h2>Most Companies Don't Have<br>a Motivation Problem.</h2>
+            <div class="accent-line">They Have an Alignment Problem.</div>
+            <p>The tools you've tried aren't wrong. They become transformational only when reinforced operationally — and lived consistently every day.</p>
+        </div>
+
+        <div class="reframe-grid">
+            <div class="reframe-col col-old">
+                <div class="reframe-col-header">
+                    <span class="col-dot"></span>
+                    The Traditional Approach
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">📋</div>
+                    <div class="reframe-row-body">
+                        <strong>Annual Engagement Surveys</strong>
+                        <span>Generates data, not action. Discussed once. Then filed away until next year.</span>
+                    </div>
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">🎪</div>
+                    <div class="reframe-row-body">
+                        <strong>Values Workshops &amp; Off-sites</strong>
+                        <span>High energy in the room. Back to business as usual by Monday.</span>
+                    </div>
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">🎓</div>
+                    <div class="reframe-row-body">
+                        <strong>One-Off Leadership Training</strong>
+                        <span>Behavior changes temporarily — then reverts without a reinforcement system.</span>
+                    </div>
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">📅</div>
+                    <div class="reframe-row-body">
+                        <strong>Quarterly Culture Committees</strong>
+                        <span>Good intentions. Meet quarterly. Accomplish little. Lose momentum fast.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reframe-col col-new">
+                <div class="reframe-col-header">
+                    <span class="col-dot"></span>
+                    The OptiMode Approach
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">📈</div>
+                    <div class="reframe-row-body">
+                        <strong>Daily Values Reinforcement</strong>
+                        <span>Culture becomes a habit, not an event. Measured and reinforced in real-time.</span>
+                    </div>
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">🔄</div>
+                    <div class="reframe-row-body">
+                        <strong>360° Feedback Tied to Your Values</strong>
+                        <span>Accountability with context — not generic competency ratings that mean nothing.</span>
+                    </div>
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">⭐</div>
+                    <div class="reframe-row-body">
+                        <strong>Real-Time Values-Based Recognition</strong>
+                        <span>Good behaviors get seen, celebrated, and repeated — every single month.</span>
+                    </div>
+                </div>
+                <div class="reframe-row">
+                    <div class="reframe-row-icon">👁️</div>
+                    <div class="reframe-row-body">
+                        <strong>Live Leadership Visibility</strong>
+                        <span>Leaders finally see what's happening between survey cycles — and act on it.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== DOCTRINE QUOTE ===================== -->
+<section class="doctrine">
+    <div class="doctrine-inner">
+        <div class="doctrine-rule"></div>
+        <p class="doctrine-q">
+            "Culture doesn't improve by accident.<br>
+            It improves when it's measured, reinforced,<br>
+            and lived — every day."
+        </p>
+        <div class="doctrine-attr">
+            <strong>Will Scott</strong> &nbsp;—&nbsp; Founder, Cultureful &nbsp;·&nbsp; Author, The Culture Fix®
+        </div>
+    </div>
+</section>
+
+<!-- ===================== HIDDEN COST ===================== -->
+<section class="cost">
+    <div class="cost-bg"></div>
+    <div class="cost-grid-lines"></div>
+    <div class="cost-inner">
+        <div class="cost-head">
+            <span class="eyebrow">The Cost of the Status Quo</span>
+            <h2>What Misalignment Is<br>Costing You Right Now</h2>
+            <p>From the 2025 Cultureful Workplace Culture Report — 8,671 employees, 44+ organizations, proprietary data.</p>
+        </div>
+
+        <div class="cost-stats">
+            <div class="cost-stat-card">
+                <div class="cost-big">50–200%</div>
+                <div class="cost-stat-title">Cost to Replace One Employee</div>
+                <div class="cost-stat-sub">of their annual salary, lost to recruiting, onboarding, and lost productivity during the gap</div>
+            </div>
+            <div class="cost-stat-card teal-card">
+                <div class="cost-big">60–70%</div>
+                <div class="cost-stat-title">Productive Capacity of a Disengaged Employee</div>
+                <div class="cost-stat-sub">Your teams may be operating at a fraction of their real potential right now</div>
+            </div>
+            <div class="cost-stat-card">
+                <div class="cost-big">$10T</div>
+                <div class="cost-stat-title">Lost Annually to Low Engagement</div>
+                <div class="cost-stat-sub">Gallup 2026 — 9% of global GDP in lost productivity from disengagement alone</div>
+            </div>
+            <div class="cost-stat-card teal-card">
+                <div class="cost-big">4×</div>
+                <div class="cost-stat-title">More Likely to Stay</div>
+                <div class="cost-stat-sub">Employees in positive organizational cultures vs. the average — SHRM research</div>
+            </div>
+        </div>
+
+        <div class="cost-footer">
+            <div class="cost-footer-quote">"Companies lose performance long before they lose people."</div>
+            <a href="#">Download the Full 2025 Culture Report →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== AUTHORITY ===================== -->
+<section class="authority">
+    <div class="authority-inner">
+        <div class="auth-content">
+            <span class="eyebrow">The Methodology Behind the Platform</span>
+            <h2>Built on The Culture Fix®<br>— Will Scott's Life Work</h2>
+            <p>OptiMode is not generic HR software built by engineers. It is the software embodiment of The Culture Fix® framework — developed through real-world implementation in scaling companies across 30+ countries, before AI commoditized generic culture content. When you use OptiMode, you're running the exact system that helped thousands of leaders build cultures their people stayed for.</p>
+
+            <div class="auth-micro-grid">
+                <div class="auth-micro">
+                    <div class="auth-micro-num">3×</div>
+                    <div class="auth-micro-lbl">Bestselling Author</div>
+                </div>
+                <div class="auth-micro">
+                    <div class="auth-micro-num">92%</div>
+                    <div class="auth-micro-lbl">Speaking Booking Rate</div>
+                </div>
+                <div class="auth-micro">
+                    <div class="auth-micro-num">30+</div>
+                    <div class="auth-micro-lbl">Countries Delivered In</div>
+                </div>
+                <div class="auth-micro">
+                    <div class="auth-micro-num">5K+</div>
+                    <div class="auth-micro-lbl">Executive Leaders Trained</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-visual">
+            <div class="auth-photo">
+                <div class="auth-photo-bg-text">WS</div>
+                <div class="auth-photo-bottom">
+                    <div class="auth-name-tag">
+                        <h4>Will Scott</h4>
+                        <p>Founder, Cultureful &nbsp;·&nbsp; Author &nbsp;·&nbsp; Speaker &nbsp;·&nbsp; 30+ Countries</p>
+                    </div>
+                    <div class="auth-books">
+                        <div class="auth-book">The Culture Fix®</div>
+                        <div class="auth-book">The Glorious Book of CoreCharts</div>
+                        <div class="auth-book">The Gift of Culture</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PRODUCT INTRO ===================== -->
+<section class="product-intro" id="product">
+    <div class="product-intro-inner">
+        <div class="product-head">
+            <span class="eyebrow">Introducing OptiMode</span>
+            <h2>One Platform. <span>Real Data.</span><br>Daily Reinforcement.</h2>
+            <p>Not a survey tool. Not HR software. A Business Culture Operating System — built on The Culture Fix® framework — that turns culture from something you discuss occasionally into something your organization runs every day.</p>
+        </div>
+
+        <div class="pillars">
+            <div class="pillar">
+                <div class="pillar-ico">📊</div>
+                <h3>Measure</h3>
+                <p>Real-time culture data your leadership team will actually act on — not a report that sits in a folder.</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-ico">🔄</div>
+                <h3>Reinforce</h3>
+                <p>Values-based recognition and daily accountability built directly into how your organization works.</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-ico">⚙️</div>
+                <h3>Operationalize</h3>
+                <p>Goals, performance, and people — all connected in one operating layer your leaders use daily.</p>
+            </div>
+        </div>
+
+        <div class="process-row">
+            <div class="process-step">
+                <div class="p-num">01 — Diagnose</div>
+                <h4>Understand Your Culture</h4>
+                <p>Survey your team. Get leadership-ready visibility in 48 hours.</p>
+            </div>
+            <div class="process-step">
+                <div class="p-num">02 — Configure</div>
+                <h4>Set Up Your Values</h4>
+                <p>Map your values into the platform. Every module runs on them.</p>
+            </div>
+            <div class="process-step">
+                <div class="p-num">03 — Reinforce</div>
+                <h4>Operationalize Daily</h4>
+                <p>Recognition, feedback, and goals — culture runs every day.</p>
+            </div>
+            <div class="process-step">
+                <div class="p-num">04 — Measure</div>
+                <h4>Lead With Data</h4>
+                <p>Live dashboards show how culture is moving. See it clearly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== MODULES ===================== -->
+<section class="modules">
+    <div class="modules-inner">
+        <div class="modules-head">
+            <span class="eyebrow">Inside the Platform</span>
+            <h2>Everything Culture.<br>One Connected System.</h2>
+            <p>All modules are part of one integrated platform — not optional add-ons. Choose your tier to unlock what you need.</p>
+        </div>
+
+        <div class="modules-grid">
+            <div class="mod-card featured">
+                <div class="mod-cat">Values-Based Recognition</div>
+                <h3>Notice &amp; Nominate™</h3>
+                <p>Employees nominate colleagues who lived a specific value — with a written story, not just a badge. Nomination committee, gamified points, and a "Pay It Forward" loop that sustains culture monthly.</p>
+                <ul class="mod-feats">
+                    <li>AI Copilot for nominations</li>
+                    <li>Gamified points matrix (+10/+20/+25 pts)</li>
+                    <li>Pay It Forward recognition loop</li>
+                    <li>Kiosk Mode for frontline workers</li>
+                </ul>
+            </div>
+
+            <div class="mod-card">
+                <div class="mod-cat">360° Feedback</div>
+                <h3>CoreScore™</h3>
+                <p>Multi-directional feedback tied to your actual company values. Radar charts, perception gap analysis, and qualitative word analysis — so leaders see what they couldn't before.</p>
+                <ul class="mod-feats teal">
+                    <li>Competency radar charts</li>
+                    <li>Perception gap: Self vs. Others</li>
+                    <li>Organizational heatmaps</li>
+                    <li>Privacy Guard N-threshold</li>
+                </ul>
+            </div>
+
+            <div class="mod-card">
+                <div class="mod-cat">Culture Measurement</div>
+                <h3>Pulse Surveys</h3>
+                <p>Daily reinforcement beats annual surveys. eNPS built in, automated reminders, and risk flags before surveys close — so you always know where you stand before problems become crises.</p>
+                <ul class="mod-feats">
+                    <li>eNPS engine built in</li>
+                    <li>Automated reminder system</li>
+                    <li>Risk metric tracking</li>
+                    <li>Masked open-text analysis</li>
+                </ul>
+            </div>
+
+            <div class="mod-card">
+                <div class="mod-cat">Rewards &amp; Recognition</div>
+                <h3>Points &amp; Rewards</h3>
+                <p>Points earned through values-based behaviors and goal completion. A transparent wallet, a reward catalogue your team actually wants. Strictly positive — no deductions, no punitive scoring.</p>
+                <ul class="mod-feats">
+                    <li>Fully customizable reward catalogue</li>
+                    <li>Points leaderboard (weekly/monthly)</li>
+                    <li>Inventory management for physical rewards</li>
+                    <li>CSV upload for offline activity</li>
+                </ul>
+            </div>
+
+            <div class="mod-card">
+                <div class="mod-cat">Goal Setting &amp; Performance</div>
+                <h3>BOSS Module</h3>
+                <p>Company objectives cascade from leadership to individual. Goal completion earns points. OKRs, KPIs, Quarterly Rocks, accountability charts — performance visible, not assumed.</p>
+                <ul class="mod-feats teal">
+                    <li>OKRs + KPIs + Quarterly Rocks</li>
+                    <li>Accountability Charts + Job Descriptions</li>
+                    <li>Full Points &amp; Rewards integration</li>
+                    <li>Issue tracker + deliverables management</li>
+                </ul>
+            </div>
+
+            <div class="mod-card">
+                <div class="mod-cat">People Management</div>
+                <h3>People Foundation</h3>
+                <p>Employee records, org charts, SSO, 13 languages, and role-based access — so everyone sees exactly what they need and nothing they don't. Tested to 50,000+ active employees.</p>
+                <ul class="mod-feats">
+                    <li>13 languages out of the box</li>
+                    <li>SSO + LDAP + Keycloak integration</li>
+                    <li>Configurable module visibility per role</li>
+                    <li>Enterprise scalability (50K+ employees)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TRANSFORMATION ===================== -->
+<section class="transform">
+    <div class="transform-inner">
+        <div class="transform-head">
+            <span class="eyebrow">The Transformation</span>
+            <h2>What Changes When Culture<br>Becomes Operational</h2>
+        </div>
+
+        <div class="transform-rows">
+            <div class="t-row">
+                <div class="t-num">01</div>
+                <div class="t-before">
+                    <div class="lbl">Without OptiMode</div>
+                    <div class="txt">Annual survey results that spark one meeting — then gather dust until next year</div>
+                </div>
+                <div class="t-arrow">→</div>
+                <div class="t-after">
+                    <div class="lbl">With OptiMode</div>
+                    <div class="txt">Live culture dashboard your leadership team checks every Monday morning</div>
+                    <div class="t-tags">
+                        <span class="t-tag">Measured</span>
+                        <span class="t-tag">Visible</span>
+                        <span class="t-tag">Actionable</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-num">02</div>
+                <div class="t-before">
+                    <div class="lbl">Without OptiMode</div>
+                    <div class="txt">Managers leading inconsistently — culture varies by department and by who's watching</div>
+                </div>
+                <div class="t-arrow">→</div>
+                <div class="t-after">
+                    <div class="lbl">With OptiMode</div>
+                    <div class="txt">One shared culture language, reinforced daily across every team and location</div>
+                    <div class="t-tags">
+                        <span class="t-tag">Aligned</span>
+                        <span class="t-tag">Consistent</span>
+                        <span class="t-tag">Scalable</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-num">03</div>
+                <div class="t-before">
+                    <div class="lbl">Without OptiMode</div>
+                    <div class="txt">A-players quietly disengaging — you find out their reasons in the exit interview</div>
+                </div>
+                <div class="t-arrow">→</div>
+                <div class="t-after">
+                    <div class="lbl">With OptiMode</div>
+                    <div class="txt">Real-time recognition and retention signals — you see disengagement before it becomes resignation</div>
+                    <div class="t-tags">
+                        <span class="t-tag">Recognized</span>
+                        <span class="t-tag">Retained</span>
+                        <span class="t-tag">Engaged</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== HERO TESTIMONIAL ===================== -->
+<section class="hero-testi">
+    <div class="hero-testi-inner">
+        <div class="hero-testi-head">
+            <span class="eyebrow">What Leaders Say</span>
+            <p class="bridge-line">OptiMode is built to run the framework these leaders experienced.</p>
+        </div>
+
+        <div class="feature-testi">
+            <div class="feature-testi-photo">
+                <div class="photo-init">PC</div>
+            </div>
+            <div class="feature-testi-body">
+                <span class="big-quote-mark">"</span>
+                <blockquote>"Completely redefined how we think about Culture. The framework doesn't just give you language — it gives you a system that actually sticks."</blockquote>
+                <div class="testi-attr">
+                    <strong>Patrick Cheo</strong>
+                    <span>Entrepreneurs' Organization</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testi-grid">
+            <div class="testi-card">
+                <p class="testi-card-q">"Nothing short of phenomenal. The clarity it brought to our leadership team was immediate and lasting."</p>
+                <div class="testi-card-attr">
+                    <div class="testi-av">AB</div>
+                    <div>
+                        <strong>Arshad Bholim</strong>
+                        <span>Crowe</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-card-q">"The insights sparked immediate action and ongoing leadership conversations across the entire organization."</p>
+                <div class="testi-card-attr">
+                    <div class="testi-av">MO</div>
+                    <div>
+                        <strong>Mark Orlando</strong>
+                        <span>BMW North America</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-card-q">"Will brought real-world examples and a clear path to culture change our team actually followed through on."</p>
+                <div class="testi-card-attr">
+                    <div class="testi-av">MM</div>
+                    <div>
+                        <strong>Mark Morgan</strong>
+                        <span>Kellogg's</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-card-q">"Will connected with our people so deeply that embracing his ideas felt completely natural to every person in the room."</p>
+                <div class="testi-card-attr">
+                    <div class="testi-av">DS</div>
+                    <div>
+                        <strong>Dennis Serrano</strong>
+                        <span>St. Luke's Hospital</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-card-q">"One of our most highly rated, and attended, events of the year. The energy was completely unmatched."</p>
+                <div class="testi-card-attr">
+                    <div class="testi-av">GG</div>
+                    <div>
+                        <strong>Glenn Grant</strong>
+                        <span>CEO, EO Boston</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <p class="testi-card-q">"His authentic passion for the power of culture was infectious — members were fully engaged the entire session."</p>
+                <div class="testi-card-attr">
+                    <div class="testi-av">KL</div>
+                    <div>
+                        <strong>Kevin Lynch</strong>
+                        <span>CultureCon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="pricing">
+    <div class="pricing-inner">
+        <div class="pricing-head">
+            <span class="eyebrow">Your Path to OptiMode</span>
+            <h2>Choose Where to Start.<br>Scale When Ready.</h2>
+            <p>All plans start with a 3-month free trial. Pricing tailored to your team size and market — discussed at demo.</p>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="price-card">
+                <div class="tier-badge">🥉</div>
+                <div class="tier-name">Culture Core</div>
+                <div class="tier-sub">The Essential Foundation</div>
+                <div class="price-divider"></div>
+                <ul class="price-feats">
+                    <li>Employee Directory &amp; Org Chart</li>
+                    <li>Culture Dashboard</li>
+                    <li>Notice &amp; Nominate™</li>
+                    <li>CoreScore™ 360° Feedback</li>
+                    <li>Pulse &amp; Engagement Surveys</li>
+                    <li>Points &amp; Rewards System</li>
+                    <li>Birthday Celebrations</li>
+                </ul>
+                <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Start Free Trial</a>
+            </div>
+
+            <div class="price-card hot">
+                <div class="popular-pill">Most Popular</div>
+                <div class="tier-badge">🥈</div>
+                <div class="tier-name">Culture + Talent</div>
+                <div class="tier-sub">The Operating Layer</div>
+                <div class="price-divider"></div>
+                <ul class="price-feats">
+                    <li>Everything in Bronze, plus:</li>
+                    <li>Leave Management</li>
+                    <li>Contract &amp; Document Management</li>
+                    <li>Asset Management</li>
+                    <li>Onboarding &amp; Exit Management</li>
+                    <li>Merits, Warnings &amp; Corrective Actions</li>
+                    <li>PIP &amp; Structured Improvement Plans</li>
+                </ul>
+                <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Start Free Trial</a>
+            </div>
+
+            <div class="price-card">
+                <div class="tier-badge">🥇</div>
+                <div class="tier-name">Culture + Talent Power</div>
+                <div class="tier-sub">Full Culture Operating System</div>
+                <div class="price-divider"></div>
+                <ul class="price-feats">
+                    <li>Everything in Silver, plus:</li>
+                    <li>Goal Setting &amp; OKRs</li>
+                    <li>Balanced Scorecards &amp; KPIs</li>
+                    <li>Quarterly Priorities (Rocks)</li>
+                    <li>Job Descriptions &amp; Accountability Charts</li>
+                    <li>Full BOSS Module + Points Integration</li>
+                </ul>
+                <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Start Free Trial</a>
+            </div>
+        </div>
+
+        <p class="pricing-note">All pricing discussed at demo. No credit card required during trial.</p>
+    </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="faq">
+    <div class="faq-inner">
+        <div class="faq-head">
+            <span class="eyebrow">Questions Founders Ask</span>
+            <h2>Before You Book the Demo</h2>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>We already run engagement surveys. How is this different? <span class="faq-toggle">+</span></summary>
+                <div class="faq-ans">Most surveys measure sentiment. OptiMode operationalizes behavior — recognition tied to values, accountability built into daily workflow, and leadership visibility that shows you what's happening between survey cycles. The question isn't whether you have data. It's whether anything changes because of it.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Isn't culture too hard to measure? <span class="faq-toggle">+</span></summary>
+                <div class="faq-ans">We surveyed 8,671 employees across 44+ organizations. Culture is measurable. What's hard is building the daily systems that reinforce it. That's precisely what OptiMode was built to do — turn culture from something you feel into something you lead with data.</div>
+            </details>
+            <details class="faq-item">
+                <summary>What if leadership doesn't engage with another platform? <span class="faq-toggle">+</span></summary>
+                <div class="faq-ans">OptiMode is built for CEOs, not HR departments. The executive culture dashboard, recognition data, and performance visibility are designed for the decisions that actually move the company. HR champions it. Leaders use it.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Can this work across multiple locations and languages? <span class="faq-toggle">+</span></summary>
+                <div class="faq-ans">Yes. OptiMode supports 13 languages out of the box, with role-based access configurable by location, department, and tenure. Kiosk Mode handles frontline and non-desk workers. Tested to 50,000+ active employees across multiple organizations.</div>
+            </details>
+            <details class="faq-item">
+                <summary>How quickly will we see results? <span class="faq-toggle">+</span></summary>
+                <div class="faq-ans">Culture diagnostics produce leadership-ready insights in 48 hours. Recognition and accountability behaviors become visible immediately. eNPS improvements of 30–100 points have been reported after embedding values operationally. Full cultural shift is measurable within one quarter.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Is this practical or just leadership theory? <span class="faq-toggle">+</span></summary>
+                <div class="faq-ans">The Culture Fix® methodology was built through real-world implementation in scaling companies across 30+ countries — before AI commoditized generic culture content. Will Scott built Waer Systems using these exact principles. OptiMode runs that methodology. Not theory.</div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CLOSING CTA ===================== -->
+<section class="closing">
+    <div class="closing-inner">
+        <span class="eyebrow" style="display:block;margin-bottom:14px;">Start Measuring Culture Tomorrow</span>
+        <h2>Culture Is Already Determining<br>Whether Your Best People <span>Stay or Go.</span></h2>
+        <p>Whether your managers build trust or create friction. Whether your teams operate at 60% or 100%. The only question is whether you're leading it intentionally — or finding out the hard way when it's already too late.</p>
+
+        <div class="closing-btns">
+            <a href="#" class="btn btn-primary btn-xl">Book a Culture Strategy Session</a>
+            <a href="#" class="btn btn-text" style="font-size:15px;color:#A0A8B8;">Start the Free Trial Instead &nbsp;→</a>
+        </div>
+
+        <div class="trust-row">
+            <span class="trust-item">3-month free trial</span>
+            <span class="trust-item">No credit card required</span>
+            <span class="trust-item">13 languages</span>
+            <span class="trust-item">Built on The Culture Fix®</span>
+            <span class="trust-item">Works on every device</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div class="nav-wordmark" style="font-size:20px;">Cultureful <span style="color:#F5821F;">OptiMode</span></div>
+                <p class="footer-brand-tagline">One platform. Real data. Daily reinforcement. The culture operating system for founder-led growth companies.</p>
+                <div class="footer-socials">
+                    <a href="#" class="soc-btn">in</a>
+                    <a href="#" class="soc-btn">ig</a>
+                    <a href="#" class="soc-btn">yt</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">OptiMode</a></li>
+                    <li><a href="#">Pricing Tiers</a></li>
+                    <li><a href="#">Book a Demo</a></li>
+                    <li><a href="#">Free Trial</a></li>
+                    <li><a href="#">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">The Culture Fix® Book</a></li>
+                    <li><a href="#">2025 Culture Report</a></li>
+                    <li><a href="#">Podcast</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Will Scott</a></li>
+                    <li><a href="#">For Coaches</a></li>
+                    <li><a href="#">Speaking</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Cultureful™. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
